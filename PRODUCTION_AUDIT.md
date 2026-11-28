@@ -20,6 +20,6 @@ Audited 2026-11-28 with the `production-ready-app` skill. TypeScript monorepo (s
 Secrets only in Render (`sync: false`), sealed dashboard login, `RENDER-SECRETS.local.txt` git-ignored and never committed · `FREEAPI_BLOCK_PRIVATE_PROVIDER_URLS` (SSRF) · proxy and admin rate limits, token budget · `TRUST_PROXY=1` · encrypted, ed25519-signed DB backups · health check `/api/ping` · the old `localhost:8080` in the live bundle is gone.
 
 ## Open
-- 🔴 **The live service did not answer on 2026-11-28** (`/api/ping` timed out after 150 s twice; it answered earlier the same day). Check the Render logs (boot failure or restart loop; the DB restore from FullBackendd runs at boot).
+- 🟡 Cold starts: on 2026-11-28 `/api/ping` timed out for several minutes, then answered 200 in 22 s (free plan sleeping + DB restore at boot). An uptime monitor on `/api/ping` keeps it warm.
 - 🟠 `zod` 4 upgrade and an `undici` bump for the last 2 advisories.
 - 🟢 Client still says "FreeLLMAPI" in `deploy-credit.tsx` and `updates-dialog.tsx`.
