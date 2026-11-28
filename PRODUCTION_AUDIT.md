@@ -21,5 +21,6 @@ Secrets only in Render (`sync: false`), sealed dashboard login, `RENDER-SECRETS.
 
 ## Open
 - 🟡 Cold starts: on 2026-11-28 `/api/ping` timed out for several minutes, then answered 200 in 22 s (free plan sleeping + DB restore at boot). An uptime monitor on `/api/ping` keeps it warm.
-- 🟠 `zod` 4 upgrade and an `undici` bump for the last 2 advisories.
-- 🟢 Client still says "FreeLLMAPI" in `deploy-credit.tsx` and `updates-dialog.tsx`.
+- ✅ zod 3 → 4 (`ZodError.errors` → `.issues` in 41 places, `z.record` key schemas, one typed cast) and undici 6 → 7: **0 high advisories**. Server 4,697 tests, CLI 178, client 433 (twice in parallel) green.
+- ✅ Client tests made load-proof: 15 s test timeout, `flush()` waits 20 ticks (some failed only in a full parallel run on a busy machine).
+- Kept on purpose: "FreeLLMAPI" in `deploy-credit.tsx` / `updates-dialog.tsx` credits the upstream open-source project.

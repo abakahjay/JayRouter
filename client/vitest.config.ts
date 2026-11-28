@@ -42,5 +42,7 @@ export default defineConfig({
     // undefined without --experimental-webstorage; the setup file installs a
     // memory Storage only where the native one is missing. See the file.
     setupFiles: ['./vitest.setup-storage.ts'],
+    // Headroom for slow machines running the whole suite in parallel.
+    testTimeout: 15000,
   },
 })

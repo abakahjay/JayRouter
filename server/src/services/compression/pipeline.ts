@@ -1,3 +1,4 @@
+import type { CompressionEngineConfig } from './types';
 import crypto from 'node:crypto';
 import type { ChatMessage } from '@freellmapi/shared/types.js';
 import './engines/index.js';
@@ -164,7 +165,8 @@ export function compressRequest(
         : new Set([...stableFrozen, ...cacheFrozen]);
       const result = engine.apply({
         messages: current,
-        config: validated.data,
+        // zod 4 types ZodTypeAny output as unknown; this is the engine's own config schema.
+        config: validated.data as CompressionEngineConfig,
         context: {
           mode,
           tools: options.tools,

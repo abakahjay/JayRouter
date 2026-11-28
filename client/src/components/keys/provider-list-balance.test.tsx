@@ -90,7 +90,8 @@ beforeEach(() => {
 })
 afterEach(() => { act(() => root.unmount()); client.clear(); container.remove() })
 
-async function flush() { for (let i = 0; i < 4; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)) }) }
+// 20 ticks, not 4: mocked requests can take more turns to settle when the whole suite runs in parallel.
+async function flush() { for (let i = 0; i < 20; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)) }) }
 async function mount(keys: ApiKey[], quotaStates: ProviderQuotaState[]) {
   mockBackend(keys, quotaStates)
   act(() => root.render(

@@ -58,7 +58,8 @@ describe('TestModelsDialog', () => {
     container = document.createElement('div'); document.body.appendChild(container); root = createRoot(container)
   })
   afterEach(() => { act(() => root.unmount()); container.remove() })
-  async function flush() { for (let i = 0; i < 4; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)) }) }
+  // 20 ticks, not 4: mocked requests can take more turns to settle when the whole suite runs in parallel.
+async function flush() { for (let i = 0; i < 20; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)) }) }
   async function mount(platform: string, keyId?: number) {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
     act(() => root.render(
